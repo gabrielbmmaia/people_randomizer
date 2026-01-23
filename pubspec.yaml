@@ -23,6 +23,7 @@ dependencies:
   dio: ^5.9.0
   retrofit: ^4.9.2
   talker_dio_logger: ^5.1.12
+  flutter_secure_storage: ^10.0.0
 
 dev_dependencies:
   flutter_test:

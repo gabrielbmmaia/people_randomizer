@@ -10,6 +10,8 @@ class AppColorsTheme extends ThemeExtension<AppColorsTheme> {
   final Color text;
   final Color textVariant;
   final Color divider;
+  final Color shimmerBase;
+  final Color shimmerHighlight;
   final Color success;
   final Color error;
 
@@ -21,6 +23,8 @@ class AppColorsTheme extends ThemeExtension<AppColorsTheme> {
     required this.text,
     required this.textVariant,
     required this.divider,
+    required this.shimmerBase,
+    required this.shimmerHighlight,
     required this.success,
     required this.error,
   });
@@ -33,6 +37,8 @@ class AppColorsTheme extends ThemeExtension<AppColorsTheme> {
     text: AppColors.lText,
     textVariant: AppColors.lTextVariant,
     divider: AppColors.lDivider,
+    shimmerBase: AppColors.lShimmerBase,
+    shimmerHighlight: AppColors.lShimmerHighlight,
     success: AppColors.success,
     error: AppColors.error,
   );
@@ -45,6 +51,8 @@ class AppColorsTheme extends ThemeExtension<AppColorsTheme> {
     text: AppColors.dText,
     textVariant: AppColors.dTextVariant,
     divider: AppColors.dDivider,
+    shimmerBase: AppColors.dShimmerBase,
+    shimmerHighlight: AppColors.dShimmerHighlight,
     success: AppColors.success,
     error: AppColors.error,
   );
@@ -58,6 +66,8 @@ class AppColorsTheme extends ThemeExtension<AppColorsTheme> {
     Color? text,
     Color? textVariant,
     Color? divider,
+    Color? shimmerBase,
+    Color? shimmerHighlight,
     Color? success,
     Color? error,
   }) {
@@ -69,6 +79,8 @@ class AppColorsTheme extends ThemeExtension<AppColorsTheme> {
       text: text ?? this.text,
       textVariant: textVariant ?? this.textVariant,
       divider: divider ?? this.divider,
+      shimmerBase: shimmerBase ?? this.shimmerBase,
+      shimmerHighlight: shimmerHighlight ?? this.shimmerHighlight,
       success: success ?? this.success,
       error: error ?? this.error,
     );
@@ -90,6 +102,12 @@ class AppColorsTheme extends ThemeExtension<AppColorsTheme> {
       text: Color.lerp(text, other.text, t)!,
       textVariant: Color.lerp(textVariant, other.textVariant, t)!,
       divider: Color.lerp(divider, other.divider, t)!,
+      shimmerBase: Color.lerp(shimmerBase, other.shimmerBase, t)!,
+      shimmerHighlight: Color.lerp(
+        shimmerHighlight,
+        other.shimmerHighlight,
+        t,
+      )!,
       success: Color.lerp(success, other.success, t)!,
       error: Color.lerp(error, other.error, t)!,
     );
