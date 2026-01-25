@@ -1,20 +1,20 @@
+import 'package:isar_community/isar.dart';
 import 'package:json_annotation/json_annotation.dart';
 import 'package:people_randomizer/features/person/domain/entities/coordinates_entity.dart';
 
 part 'coordinates_model.g.dart';
 
+@Embedded()
 @JsonSerializable()
 class CoordinatesModel extends CoordinatesEntity {
   @override
   final String latitude;
-  
+
   @override
   final String longitude;
 
-  const CoordinatesModel({
-    required this.latitude,
-    required this.longitude,
-  }) : super(latitude: latitude, longitude: longitude);
+  CoordinatesModel({this.latitude = '', this.longitude = ''})
+    : super(latitude: latitude, longitude: longitude);
 
   factory CoordinatesModel.fromJson(Map<String, dynamic> json) =>
       _$CoordinatesModelFromJson(json);

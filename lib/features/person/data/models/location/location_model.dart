@@ -1,3 +1,4 @@
+import 'package:isar_community/isar.dart';
 import 'package:json_annotation/json_annotation.dart';
 import 'package:people_randomizer/features/person/data/models/coordinates/coordinates_model.dart';
 import 'package:people_randomizer/features/person/data/models/street/street_model.dart';
@@ -6,7 +7,55 @@ import 'package:people_randomizer/features/person/domain/entities/location_entit
 
 part 'location_model.g.dart';
 
-// Conversor customizado para postcode que pode vir como int ou String da API
+@Embedded()
+@JsonSerializable(explicitToJson: true)
+class LocationModel extends LocationEntity {
+  @override
+  StreetModel? street;
+
+  @override
+  final String city;
+
+  @override
+  final String state;
+
+  @override
+  final String country;
+
+  @override
+  @PostcodeConverter()
+  final String postcode;
+
+  @override
+  CoordinatesModel? coordinates;
+
+  @override
+  TimezoneModel? timezone;
+
+  LocationModel({
+    this.street,
+    this.city = '',
+    this.state = '',
+    this.country = '',
+    this.postcode = '',
+    this.coordinates,
+    this.timezone,
+  }) : super(
+         street: street ?? StreetModel(),
+         city: city,
+         state: state,
+         country: country,
+         postcode: postcode,
+         coordinates: coordinates ?? CoordinatesModel(),
+         timezone: timezone ?? TimezoneModel(),
+       );
+
+  factory LocationModel.fromJson(Map<String, dynamic> json) =>
+      _$LocationModelFromJson(json);
+
+  Map<String, dynamic> toJson() => _$LocationModelToJson(this);
+}
+
 class PostcodeConverter implements JsonConverter<String, dynamic> {
   const PostcodeConverter();
 
@@ -18,52 +67,4 @@ class PostcodeConverter implements JsonConverter<String, dynamic> {
 
   @override
   dynamic toJson(String value) => value;
-}
-
-@JsonSerializable(explicitToJson: true)
-class LocationModel extends LocationEntity {
-  @override
-  final StreetModel street;
-  
-  @override
-  final String city;
-  
-  @override
-  final String state;
-  
-  @override
-  final String country;
-  
-  @override
-  @PostcodeConverter()
-  final String postcode;
-  
-  @override
-  final CoordinatesModel coordinates;
-  
-  @override
-  final TimezoneModel timezone;
-
-  const LocationModel({
-    required this.street,
-    required this.city,
-    required this.state,
-    required this.country,
-    required this.postcode,
-    required this.coordinates,
-    required this.timezone,
-  }) : super(
-    street: street,
-    city: city,
-    state: state,
-    country: country,
-    postcode: postcode,
-    coordinates: coordinates,
-    timezone: timezone,
-  );
-
-  factory LocationModel.fromJson(Map<String, dynamic> json) =>
-      _$LocationModelFromJson(json);
-
-  Map<String, dynamic> toJson() => _$LocationModelToJson(this);
 }

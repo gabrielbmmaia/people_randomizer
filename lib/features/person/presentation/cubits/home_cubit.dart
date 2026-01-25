@@ -1,11 +1,15 @@
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../domain/entities/person_entity.dart';
-import '../../domain/usecases/fetch_new_person_usecase.dart';
+import '../../domain/usecases/fetch_and_save_new_person_usecase.dart';
 import 'home_state.dart';
 
 class HomeCubit extends Cubit<HomeState> {
-  final FetchNewPersonUseCase _fetchNewPersonUseCase;
+  final FetchAndSaveNewPersonUseCase _fetchNewPersonUseCase;
+
+  HomeCubit({required FetchAndSaveNewPersonUseCase fetchNewPersonUseCase})
+    : _fetchNewPersonUseCase = fetchNewPersonUseCase,
+      super(HomeInitial());
 
   Ticker? _ticker;
   Duration _elapsedTime = Duration.zero;
@@ -13,10 +17,6 @@ class HomeCubit extends Cubit<HomeState> {
   bool _isBusy = false;
 
   final List<PersonEntity> _currentList = [];
-
-  HomeCubit({required FetchNewPersonUseCase fetchNewPersonUseCase})
-    : _fetchNewPersonUseCase = fetchNewPersonUseCase,
-      super(HomeInitial());
 
   void startTicker(TickerProvider vsync) {
     _ticker = vsync.createTicker(_onTick);
@@ -49,9 +49,7 @@ class HomeCubit extends Cubit<HomeState> {
         emit(HomeSuccess(people: List.from(_currentList)));
       },
       (failure) {
-        if (_currentList.isEmpty) {
-          emit(HomeError(failure.message));
-        }
+        emit(HomeError(failure.message));
       },
     );
 

@@ -3,22 +3,22 @@ import 'package:people_randomizer/features/person/domain/entities/street_entity.
 import 'package:people_randomizer/features/person/domain/entities/timezone_entity.dart';
 
 class LocationEntity {
-  final StreetEntity street;
+  final StreetEntity? street;
   final String city;
   final String state;
   final String country;
   final String postcode;
-  final CoordinatesEntity coordinates;
-  final TimezoneEntity timezone;
+  final CoordinatesEntity? coordinates;
+  final TimezoneEntity? timezone;
 
   const LocationEntity({
-    required this.street,
     required this.city,
     required this.state,
     required this.country,
     required this.postcode,
-    required this.coordinates,
-    required this.timezone,
+    this.street,
+    this.coordinates,
+    this.timezone,
   });
 
   factory LocationEntity.fake() => LocationEntity(

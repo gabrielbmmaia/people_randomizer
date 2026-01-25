@@ -15,7 +15,7 @@ class PersonEntity {
   final DobEntity registered;
   final String phone;
   final String cell;
-  final IdEntity id;
+  final IdEntity idInfo;
   final PictureEntity picture;
   final String nat;
 
@@ -29,7 +29,7 @@ class PersonEntity {
     required this.registered,
     required this.phone,
     required this.cell,
-    required this.id,
+    required this.idInfo,
     required this.picture,
     required this.nat,
   });
@@ -44,7 +44,7 @@ class PersonEntity {
     registered: DobEntity.fake(),
     phone: '(555) 123-4567',
     cell: '(555) 987-6543',
-    id: IdEntity.fake(),
+    idInfo: IdEntity.fake(),
     picture: PictureEntity.fake(),
     nat: 'US',
   );
