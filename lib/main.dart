@@ -20,7 +20,7 @@ class AppWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final themeController = injector<ThemeController>();
+    final themeController = sl<ThemeController>();
     final designSize = context.isTablet
         ? const Size(744, 1133)
         : const Size(390, 844);
@@ -34,22 +34,25 @@ class AppWidget extends StatelessWidget {
           enableScaleText: () => true,
           splitScreenMode: true,
           builder: (context, child) {
-            return SkeletonizerConfig(
-              data: SkeletonizerConfigData(
-                effect: ShimmerEffect(
-                  baseColor: context.appColors.shimmerBase,
-                  highlightColor: context.appColors.shimmerHighlight,
-                  duration: const Duration(milliseconds: 1500),
-                ),
-                justifyMultiLineText: true,
-              ),
-              child: MaterialApp.router(
-                routerConfig: AppRouter.appRouter,
-                debugShowCheckedModeBanner: kDebugMode,
-                themeMode: themeController.themeMode,
-                theme: AppTheme.light,
-                darkTheme: AppTheme.dark,
-              ),
+            return MaterialApp.router(
+              routerConfig: AppRouter.appRouter,
+              debugShowCheckedModeBanner: kDebugMode,
+              themeMode: themeController.themeMode,
+              theme: AppTheme.light,
+              darkTheme: AppTheme.dark,
+              builder: (context, child) {
+                return SkeletonizerConfig(
+                  data: SkeletonizerConfigData(
+                    effect: ShimmerEffect(
+                      baseColor: context.appColors.shimmerBase,
+                      highlightColor: context.appColors.shimmerHighlight,
+                      duration: const Duration(milliseconds: 1500),
+                    ),
+                    justifyMultiLineText: true,
+                  ),
+                  child: child!,
+                );
+              },
             );
           },
         );

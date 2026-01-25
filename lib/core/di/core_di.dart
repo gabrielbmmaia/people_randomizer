@@ -1,25 +1,37 @@
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
+import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart';
+import 'package:people_randomizer/core/helpers/network_info.dart';
 import 'package:people_randomizer/core/helpers/preferences_helper.dart';
 import 'package:people_randomizer/design_system/theme/theme_controller.dart';
-import 'package:talker/talker.dart';
+import 'package:people_randomizer/features/person/person_di.dart';
 import 'package:talker_dio_logger/talker_dio_logger_interceptor.dart';
 import 'package:talker_dio_logger/talker_dio_logger_settings.dart';
 import 'package:talker_flutter/talker_flutter.dart';
 
-final injector = GetIt.instance;
+final sl = GetIt.instance;
 
 class CoreDI {
   const CoreDI._();
 
-  static Future<void> inject() async {
-    injector.registerLazySingleton<PreferencesHelper>(
-      () => PreferencesHelperImpl(),
-    );
-    await _themeInitialization();
-    injector.registerLazySingleton<Talker>(() => TalkerFlutter.init());
+  static void _loadFeaturesDependencies() {
+    PersonDI.inject();
+  }
 
-    injector.registerLazySingleton<Dio>(() {
+  static Future<void> inject() async {
+    sl.registerLazySingleton<Talker>(() => TalkerFlutter.init());
+    sl.registerLazySingleton<PreferencesHelper>(() => PreferencesHelperImpl());
+    sl.registerLazySingleton<InternetConnection>(() => InternetConnection());
+    sl.registerLazySingleton<NetworkInfo>(
+      () => NetworkInfoImpl(connectionChecker: sl()),
+    );
+    _networkInitialization();
+    await _themeInitialization();
+    _loadFeaturesDependencies();
+  }
+
+  static void _networkInitialization() {
+    sl.registerLazySingleton<Dio>(() {
       final options = BaseOptions(
         baseUrl: 'https://randomuser.me/api',
         connectTimeout: const Duration(seconds: 10),
@@ -32,27 +44,25 @@ class CoreDI {
       final dio = Dio(options);
       dio.interceptors.add(
         TalkerDioLogger(
-          talker: injector<Talker>(),
+          talker: sl<Talker>(),
           settings: const TalkerDioLoggerSettings(
-            printRequestData: true,
-            printResponseData: true,
+            printRequestData: false,
+            printResponseData: false,
             printRequestHeaders: false,
+            printResponseHeaders: false,
+            printResponseMessage: true,
           ),
         ),
       );
-
       return dio;
     });
   }
 
   static Future<void> _themeInitialization() async {
-    final prefs = injector<PreferencesHelper>();
+    final prefs = sl<PreferencesHelper>();
     final savedTheme = await prefs.getThemeMode();
-    injector.registerLazySingleton(
-      () => ThemeController(
-        preferencesHelper: injector(),
-        initialTheme: savedTheme,
-      ),
+    sl.registerLazySingleton(
+      () => ThemeController(preferencesHelper: sl(), initialTheme: savedTheme),
     );
   }
 }

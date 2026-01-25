@@ -61,8 +61,5 @@ class AppTheme {
 
 extension AppThemeAccess on BuildContext {
   AppColorsTheme get appColors => Theme.of(this).extension<AppColorsTheme>()!;
-
   AppTextTheme get appText => Theme.of(this).extension<AppTextTheme>()!;
-
-  bool get isDark => Theme.of(this).brightness == Brightness.dark;
 }
