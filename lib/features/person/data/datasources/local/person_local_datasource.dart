@@ -5,7 +5,7 @@ import 'package:people_randomizer/features/person/data/models/person/person_mode
 abstract class PersonLocalDatasource {
   Future<void> savePerson({required PersonModel person});
 
-  Stream<List<PersonModel>> watchPersistentPeople();
+  Stream<List<PersonModel>> watchPersistentPeople({bool newestFirst = false});
 
   Stream<bool> watchPersonByUuid({required String uuid});
 
@@ -27,8 +27,15 @@ class PersonLocalDatasourceImpl implements PersonLocalDatasource {
   }
 
   @override
-  Stream<List<PersonModel>> watchPersistentPeople() {
-    return isar.personModels.where().watch(fireImmediately: true);
+  Stream<List<PersonModel>> watchPersistentPeople({bool newestFirst = false}) {
+    return isar.personModels.where().watch(fireImmediately: true).map((people) {
+      if (newestFirst) {
+        final sorted = List<PersonModel>.from(people);
+        sorted.sort((a, b) => b.isarId.compareTo(a.isarId));
+        return sorted;
+      }
+      return people;
+    });
   }
 
   @override

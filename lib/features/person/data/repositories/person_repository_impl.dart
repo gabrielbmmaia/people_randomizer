@@ -1,4 +1,4 @@
-import 'package:multiple_result/src/unit.dart';
+import 'package:multiple_result/multiple_result.dart';
 import 'package:people_randomizer/core/helpers/network_info.dart';
 import 'package:people_randomizer/core/mixins/repository_runner_mixin.dart';
 import 'package:people_randomizer/core/types/app_types.dart';
@@ -29,12 +29,12 @@ class PersonRepositoryImpl
        _localDatasource = localDatasource;
 
   @override
-  ResultFuture<PersonEntity> fetchAndSaveNewPerson() {
+  ResultFuture<Unit> fetchAndSaveNewPerson() {
     return runRemote(() async {
       final response = await _remoteDatasource.fetchRandomPerson();
       final model = response.results.first;
       await _localDatasource.savePerson(person: model);
-      return model;
+      return unit;
     });
   }
 
@@ -48,8 +48,8 @@ class PersonRepositoryImpl
   }
 
   @override
-  Stream<List<PersonEntity>> watchSavedPeople() {
-    return _localDatasource.watchPersistentPeople();
+  Stream<List<PersonEntity>> watchSavedPeople({bool newestFirst = false}) {
+    return _localDatasource.watchPersistentPeople(newestFirst: newestFirst);
   }
 
   @override

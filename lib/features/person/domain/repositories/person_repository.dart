@@ -3,11 +3,11 @@ import 'package:people_randomizer/core/types/app_types.dart';
 import 'package:people_randomizer/features/person/domain/entities/person_entity.dart';
 
 abstract class PersonRepository {
-  ResultFuture<PersonEntity> fetchAndSaveNewPerson();
+  ResultFuture<Unit> fetchAndSaveNewPerson();
 
   ResultFuture<Unit> savePerson({required PersonEntity person});
 
-  Stream<List<PersonEntity>> watchSavedPeople();
+  Stream<List<PersonEntity>> watchSavedPeople({bool newestFirst = false});
 
   Stream<bool> watchPersonExists({required String uuid});
 

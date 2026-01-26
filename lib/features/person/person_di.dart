@@ -37,7 +37,12 @@ class PersonDI {
     sl.registerFactory(() => SavePersonUseCase(repository: sl()));
 
     // Cubits
-    sl.registerFactory(() => HomeCubit(fetchAndSaveNewPersonUseCase: sl()));
+    sl.registerFactory(
+      () => HomeCubit(
+        fetchAndSaveNewPersonUseCase: sl(),
+        watchPersistentPeopleUseCase: sl(),
+      ),
+    );
     sl.registerFactory(
       () => PersistentCubit(
         watchUseCase: sl(),

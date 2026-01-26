@@ -6,7 +6,7 @@ class WatchPersistentPeopleUseCase {
 
   const WatchPersistentPeopleUseCase({required this.repository});
 
-  Stream<List<PersonEntity>> call() {
-    return repository.watchSavedPeople();
+  Stream<List<PersonEntity>> call({bool newestFirst = false}) {
+    return repository.watchSavedPeople(newestFirst: newestFirst);
   }
 }
