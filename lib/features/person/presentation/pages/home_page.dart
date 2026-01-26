@@ -74,6 +74,7 @@ class _HomeViewState extends State<_HomeView>
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: DsAppBar(
+        label: 'People Randomizer',
         actions: [
           IconButton(
             onPressed: () {
@@ -81,7 +82,7 @@ class _HomeViewState extends State<_HomeView>
               PersonRouter.navigateToPersistencePeoplePage(context);
             },
             icon: Icon(
-              Icons.people_alt_outlined,
+              Icons.people,
               size: 30.r,
               color: context.appColors.secondary,
             ),
@@ -96,7 +97,8 @@ class _HomeViewState extends State<_HomeView>
         },
         child: BlocBuilder<HomeCubit, HomeState>(
           builder: (context, state) {
-            final isLoading = state is HomeLoading || state is HomeInitial;
+            final isLoading =
+                state is HomeLoading || state is HomeInitial;
             final displayList = switch (state) {
               HomeSuccess(:final people) => people,
               HomeError(:final people) => people,
@@ -112,7 +114,11 @@ class _HomeViewState extends State<_HomeView>
               enabled: isLoading,
               child: ListView.separated(
                 itemCount: displayList.length,
-                padding: EdgeInsets.only(left: 16.w, right: 16.w, bottom: 32.h),
+                padding: EdgeInsets.only(
+                  left: 16.w,
+                  right: 16.w,
+                  bottom: 32.h,
+                ),
                 separatorBuilder: (context, index) => 16.height,
                 itemBuilder: (context, index) {
                   final person = displayList[index];
