@@ -1,15 +1,16 @@
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../domain/entities/person_entity.dart';
-import '../../domain/usecases/fetch_and_save_new_person_usecase.dart';
-import 'home_state.dart';
+import 'package:people_randomizer/features/person/presentation/cubits/home/home_state.dart';
+import '../../../domain/entities/person_entity.dart';
+import '../../../domain/usecases/fetch_and_save_new_person_usecase.dart';
 
 class HomeCubit extends Cubit<HomeState> {
   final FetchAndSaveNewPersonUseCase _fetchNewPersonUseCase;
 
-  HomeCubit({required FetchAndSaveNewPersonUseCase fetchNewPersonUseCase})
-    : _fetchNewPersonUseCase = fetchNewPersonUseCase,
-      super(HomeInitial());
+  HomeCubit({
+    required FetchAndSaveNewPersonUseCase fetchAndSaveNewPersonUseCase,
+  }) : _fetchNewPersonUseCase = fetchAndSaveNewPersonUseCase,
+       super(HomeInitial());
 
   Ticker? _ticker;
   Duration _elapsedTime = Duration.zero;
@@ -22,6 +23,19 @@ class HomeCubit extends Cubit<HomeState> {
     _ticker = vsync.createTicker(_onTick);
     _ticker?.start();
     _fetchNewPerson();
+  }
+
+  void pauseTicker() {
+    if (_ticker?.isActive ?? false) {
+      _ticker?.stop();
+      _isBusy = false;
+    }
+  }
+
+  void resumeTicker() {
+    if (!(_ticker?.isActive ?? false)) {
+      _ticker?.start();
+    }
   }
 
   void _onTick(Duration elapsed) {

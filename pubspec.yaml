@@ -27,6 +27,8 @@ dependencies:
   talker_flutter: ^5.1.12
   json_annotation: ^4.9.0
   internet_connection_checker_plus: ^2.9.1+2
+  path_provider: ^2.1.5
+  cached_network_image: ^3.4.1
 
 dev_dependencies:
   flutter_test:

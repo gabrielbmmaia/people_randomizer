@@ -6,7 +6,7 @@ class AppColors {
   static const Color lPrimary = Color(0xFF476786);
   static const Color lSecondary = Color(0xFF88292F);
   static const Color lBackground = Color(0xFFF3FBFB);
-  static const Color lSurface = Color(0xFFF5F5F5);
+  static const Color lSurface = Color(0xFFF1F1F1);
   static const Color lText = Color(0xFF1d1d1d);
   static const Color lTextVariant = Color(0xFF2D3538);
   static const Color lDivider = Color(0xFFE0E0E0);

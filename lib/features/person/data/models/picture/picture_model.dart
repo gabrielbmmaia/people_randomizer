@@ -23,4 +23,10 @@ class PictureModel extends PictureEntity {
       _$PictureModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$PictureModelToJson(this);
+
+  factory PictureModel.fromEntity(PictureEntity entity) => PictureModel(
+    large: entity.large,
+    medium: entity.medium,
+    thumbnail: entity.thumbnail,
+  );
 }

@@ -5,9 +5,13 @@ import 'package:people_randomizer/features/person/data/models/person/person_mode
 abstract class PersonLocalDatasource {
   Future<void> savePerson({required PersonModel person});
 
-  Future<List<PersonModel>> getAllPersons();
+  Stream<List<PersonModel>> watchPersistentPeople();
+
+  Stream<bool> watchPersonByUuid({required String uuid});
 
   Future<void> deletePerson({required String uuid});
+
+  Future<void> deleteAllPeople();
 }
 
 class PersonLocalDatasourceImpl implements PersonLocalDatasource {
@@ -23,8 +27,17 @@ class PersonLocalDatasourceImpl implements PersonLocalDatasource {
   }
 
   @override
-  Future<List<PersonModel>> getAllPersons() async {
-    return await isar.personModels.where().findAll();
+  Stream<List<PersonModel>> watchPersistentPeople() {
+    return isar.personModels.where().watch(fireImmediately: true);
+  }
+
+  @override
+  Stream<bool> watchPersonByUuid({required String uuid}) {
+    return isar.personModels
+        .filter()
+        .login((q) => q.uuidEqualTo(uuid))
+        .watch(fireImmediately: true)
+        .map((persons) => persons.isNotEmpty);
   }
 
   @override
@@ -37,6 +50,13 @@ class PersonLocalDatasourceImpl implements PersonLocalDatasource {
       if (person != null) {
         await isar.personModels.delete(person.isarId);
       }
+    });
+  }
+
+  @override
+  Future<void> deleteAllPeople() async {
+    await isar.writeTxn(() async {
+      await isar.personModels.clear();
     });
   }
 }

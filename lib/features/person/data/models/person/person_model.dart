@@ -36,6 +36,7 @@ class PersonModel extends PersonEntity {
   final String phone;
   @override
   final String cell;
+  @override
   @JsonKey(name: 'id')
   final IdModel idInfo;
   @override
@@ -75,4 +76,19 @@ class PersonModel extends PersonEntity {
       _$PersonModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$PersonModelToJson(this);
+
+  factory PersonModel.fromEntity(PersonEntity entity) => PersonModel(
+    gender: entity.gender,
+    name: NameModel.fromEntity(entity.name),
+    location: LocationModel.fromEntity(entity.location),
+    email: entity.email,
+    login: LoginModel.fromEntity(entity.login),
+    dob: DobModel.fromEntity(entity.dob),
+    registered: DobModel.fromEntity(entity.registered),
+    phone: entity.phone,
+    cell: entity.cell,
+    idInfo: IdModel.fromEntity(entity.idInfo),
+    picture: PictureModel.fromEntity(entity.picture),
+    nat: entity.nat,
+  );
 }

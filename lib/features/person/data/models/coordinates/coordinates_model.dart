@@ -20,4 +20,7 @@ class CoordinatesModel extends CoordinatesEntity {
       _$CoordinatesModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$CoordinatesModelToJson(this);
+
+  factory CoordinatesModel.fromEntity(CoordinatesEntity entity) =>
+      CoordinatesModel(latitude: entity.latitude, longitude: entity.longitude);
 }

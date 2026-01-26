@@ -20,4 +20,7 @@ class TimezoneModel extends TimezoneEntity {
       _$TimezoneModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$TimezoneModelToJson(this);
+
+  factory TimezoneModel.fromEntity(TimezoneEntity entity) =>
+      TimezoneModel(offset: entity.offset, description: entity.description);
 }

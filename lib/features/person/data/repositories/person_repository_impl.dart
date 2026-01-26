@@ -1,8 +1,10 @@
+import 'package:multiple_result/src/unit.dart';
 import 'package:people_randomizer/core/helpers/network_info.dart';
 import 'package:people_randomizer/core/mixins/repository_runner_mixin.dart';
 import 'package:people_randomizer/core/types/app_types.dart';
 import 'package:people_randomizer/features/person/data/datasources/local/person_local_datasource.dart';
 import 'package:people_randomizer/features/person/data/datasources/remote/person_remote_datasource.dart';
+import 'package:people_randomizer/features/person/data/models/person/person_model.dart';
 import 'package:people_randomizer/features/person/domain/entities/person_entity.dart';
 import 'package:people_randomizer/features/person/domain/repositories/person_repository.dart';
 import 'package:talker_flutter/talker_flutter.dart';
@@ -37,10 +39,37 @@ class PersonRepositoryImpl
   }
 
   @override
-  ResultFuture<List<PersonEntity>> getAllPersons() async {
+  ResultFuture<Unit> savePerson({required PersonEntity person}) {
     return runLocal(() async {
-      final models = await _localDatasource.getAllPersons();
-      return models;
+      final model = PersonModel.fromEntity(person);
+      await _localDatasource.savePerson(person: model);
+      return unit;
+    });
+  }
+
+  @override
+  Stream<List<PersonEntity>> watchSavedPeople() {
+    return _localDatasource.watchPersistentPeople();
+  }
+
+  @override
+  Stream<bool> watchPersonExists({required String uuid}) {
+    return _localDatasource.watchPersonByUuid(uuid: uuid);
+  }
+
+  @override
+  ResultFuture<Unit> deletePersistentPerson({required String uuid}) async {
+    return runLocal(() async {
+      await _localDatasource.deletePerson(uuid: uuid);
+      return unit;
+    });
+  }
+
+  @override
+  ResultFuture<Unit> deleteAllPeople() async {
+    return runLocal(() async {
+      await _localDatasource.deleteAllPeople();
+      return unit;
     });
   }
 }

@@ -17,5 +17,9 @@ class DobModel extends DobEntity {
 
   factory DobModel.fromJson(Map<String, dynamic> json) =>
       _$DobModelFromJson(json);
+
   Map<String, dynamic> toJson() => _$DobModelToJson(this);
+
+  factory DobModel.fromEntity(DobEntity entity) =>
+      DobModel(date: entity.date, age: entity.age);
 }

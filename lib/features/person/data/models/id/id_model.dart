@@ -17,5 +17,9 @@ class IdModel extends IdEntity {
 
   factory IdModel.fromJson(Map<String, dynamic> json) =>
       _$IdModelFromJson(json);
+
   Map<String, dynamic> toJson() => _$IdModelToJson(this);
+
+  factory IdModel.fromEntity(IdEntity entity) =>
+      IdModel(name: entity.name, value: entity.value);
 }

@@ -23,4 +23,7 @@ class NameModel extends NameEntity {
       _$NameModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$NameModelToJson(this);
+
+  factory NameModel.fromEntity(NameEntity entity) =>
+      NameModel(title: entity.title, first: entity.first, last: entity.last);
 }

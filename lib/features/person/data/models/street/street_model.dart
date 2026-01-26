@@ -20,4 +20,7 @@ class StreetModel extends StreetEntity {
       _$StreetModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$StreetModelToJson(this);
+
+  factory StreetModel.fromEntity(StreetEntity entity) =>
+      StreetModel(number: entity.number, name: entity.name);
 }

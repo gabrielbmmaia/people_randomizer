@@ -54,6 +54,22 @@ class LocationModel extends LocationEntity {
       _$LocationModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$LocationModelToJson(this);
+
+  factory LocationModel.fromEntity(LocationEntity entity) => LocationModel(
+    street: entity.street != null
+        ? StreetModel.fromEntity(entity.street!)
+        : null,
+    city: entity.city,
+    state: entity.state,
+    country: entity.country,
+    postcode: entity.postcode,
+    coordinates: entity.coordinates != null
+        ? CoordinatesModel.fromEntity(entity.coordinates!)
+        : null,
+    timezone: entity.timezone != null
+        ? TimezoneModel.fromEntity(entity.timezone!)
+        : null,
+  );
 }
 
 class PostcodeConverter implements JsonConverter<String, dynamic> {

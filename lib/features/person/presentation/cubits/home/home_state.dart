@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import '../../domain/entities/person_entity.dart';
+import 'package:people_randomizer/features/person/domain/entities/person_entity.dart';
 
 sealed class HomeState extends Equatable {
   const HomeState();

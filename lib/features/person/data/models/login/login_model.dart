@@ -50,4 +50,14 @@ class LoginModel extends LoginEntity {
       _$LoginModelFromJson(json);
 
   Map<String, dynamic> toJson() => _$LoginModelToJson(this);
+
+  factory LoginModel.fromEntity(LoginEntity entity) => LoginModel(
+    uuid: entity.uuid,
+    username: entity.username,
+    password: entity.password,
+    salt: entity.salt,
+    md5: entity.md5,
+    sha1: entity.sha1,
+    sha256: entity.sha256,
+  );
 }
