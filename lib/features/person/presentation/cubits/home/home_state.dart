@@ -10,7 +10,14 @@ sealed class HomeState extends Equatable {
 
 class HomeInitial extends HomeState {}
 
-class HomeLoading extends HomeState {}
+class HomeLoading extends HomeState {
+  final List<PersonEntity> people;
+
+  const HomeLoading({this.people = const []});
+
+  @override
+  List<Object> get props => [people];
+}
 
 class HomeSuccess extends HomeState {
   final List<PersonEntity> people;
@@ -23,9 +30,10 @@ class HomeSuccess extends HomeState {
 
 class HomeError extends HomeState {
   final String message;
+  final List<PersonEntity> people;
 
-  const HomeError(this.message);
+  const HomeError(this.message, {this.people = const []});
 
   @override
-  List<Object> get props => [message];
+  List<Object> get props => [message, people];
 }

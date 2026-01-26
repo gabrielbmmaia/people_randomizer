@@ -21,7 +21,7 @@ class DsAppBar extends StatelessWidget implements PreferredSizeWidget {
     return AppBar(
       title: label == null ? null : Text(label!, style: context.appText.s20),
       backgroundColor: backgroundColor ?? context.appColors.background,
-      actionsPadding: EdgeInsets.symmetric(horizontal: 8.w),
+      actionsPadding: EdgeInsets.symmetric(horizontal: 16.w),
       scrolledUnderElevation: 0,
       iconTheme: IconThemeData(
         color: iconColors ?? context.appColors.secondary,
@@ -31,5 +31,5 @@ class DsAppBar extends StatelessWidget implements PreferredSizeWidget {
   }
 
   @override
-  Size get preferredSize => Size.fromHeight((kToolbarHeight + 12).h);
+  Size get preferredSize => Size.fromHeight(kToolbarHeight.h);
 }

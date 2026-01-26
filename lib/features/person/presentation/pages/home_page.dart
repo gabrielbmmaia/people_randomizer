@@ -7,6 +7,7 @@ import 'package:people_randomizer/core/router/app_router.dart';
 import 'package:people_randomizer/design_system/extensions/context_extension.dart';
 import 'package:people_randomizer/design_system/extensions/size_extension.dart';
 import 'package:people_randomizer/design_system/theme/app_theme.dart';
+import 'package:people_randomizer/design_system/widgets/app_empty_data.dart';
 import 'package:people_randomizer/design_system/widgets/app_snack_bar.dart';
 import 'package:people_randomizer/design_system/widgets/ds_app_bar.dart';
 import 'package:people_randomizer/features/person/domain/entities/person_entity.dart';
@@ -97,9 +98,15 @@ class _HomeViewState extends State<_HomeView>
           builder: (context, state) {
             final isLoading = state is HomeLoading || state is HomeInitial;
             final displayList = switch (state) {
-              HomeSuccess(people: final people) => people,
+              HomeSuccess(:final people) => people,
+              HomeError(:final people) => people,
+              HomeLoading(:final people) => people,
               _ => List.generate(7, (index) => PersonEntity.fake()),
             };
+
+            if (displayList.isEmpty) {
+              return AppEmptyData();
+            }
 
             return Skeletonizer(
               enabled: isLoading,
