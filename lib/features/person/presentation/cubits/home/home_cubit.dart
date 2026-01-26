@@ -46,8 +46,8 @@ class HomeCubit extends Cubit<HomeState> {
   void pauseTicker() {
     if (_ticker?.isActive ?? false) {
       _ticker?.stop();
-      _isBusy = false;
     }
+    reset();
   }
 
   void resumeTicker() {
@@ -74,6 +74,12 @@ class HomeCubit extends Cubit<HomeState> {
     result.whenError((failure) => emit(HomeError(failure.message)));
 
     _isBusy = false;
+  }
+
+  void reset() {
+    _isBusy = false;
+    _elapsedTime = Duration.zero;
+    _lastActionTime = Duration.zero;
   }
 
   @override

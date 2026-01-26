@@ -38,10 +38,11 @@ class _HomeView extends StatefulWidget {
 }
 
 class _HomeViewState extends State<_HomeView>
-    with SingleTickerProviderStateMixin, RouteAware {
+    with SingleTickerProviderStateMixin, RouteAware, WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     context.read<HomeCubit>().startTicker(this);
   }
 
@@ -56,7 +57,9 @@ class _HomeViewState extends State<_HomeView>
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     routeObserver.unsubscribe(this);
+    context.read<HomeCubit>().pauseTicker();
     super.dispose();
   }
 
@@ -68,6 +71,16 @@ class _HomeViewState extends State<_HomeView>
   @override
   void didPopNext() {
     context.read<HomeCubit>().resumeTicker();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused ||
+        state == AppLifecycleState.inactive) {
+      context.read<HomeCubit>().pauseTicker();
+    } else if (state == AppLifecycleState.resumed) {
+      context.read<HomeCubit>().resumeTicker();
+    }
   }
 
   @override
@@ -97,8 +110,7 @@ class _HomeViewState extends State<_HomeView>
         },
         child: BlocBuilder<HomeCubit, HomeState>(
           builder: (context, state) {
-            final isLoading =
-                state is HomeLoading || state is HomeInitial;
+            final isLoading = state is HomeLoading || state is HomeInitial;
             final displayList = switch (state) {
               HomeSuccess(:final people) => people,
               HomeError(:final people) => people,
@@ -114,11 +126,7 @@ class _HomeViewState extends State<_HomeView>
               enabled: isLoading,
               child: ListView.separated(
                 itemCount: displayList.length,
-                padding: EdgeInsets.only(
-                  left: 16.w,
-                  right: 16.w,
-                  bottom: 32.h,
-                ),
+                padding: EdgeInsets.only(left: 16.w, right: 16.w, bottom: 32.h),
                 separatorBuilder: (context, index) => 16.height,
                 itemBuilder: (context, index) {
                   final person = displayList[index];

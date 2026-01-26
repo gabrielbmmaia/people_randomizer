@@ -39,28 +39,31 @@ class PersonCard extends StatelessWidget {
             padding: const EdgeInsets.all(12),
             child: Row(
               children: [
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(8),
-                  child: CachedNetworkImage(
-                    height: 60.h,
-                    width: 60.w,
-                    imageUrl: person.picture.thumbnail,
-                    fit: BoxFit.cover,
-                    placeholder: (context, url) => Container(
+                Hero(
+                  tag: 'person_${person.login.uuid}',
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(8),
+                    child: CachedNetworkImage(
                       height: 60.h,
                       width: 60.w,
-                      color: context.appColors.divider,
-                      child: const Center(
-                        child: CircularProgressIndicator(strokeWidth: 2),
+                      imageUrl: person.picture.thumbnail,
+                      fit: BoxFit.cover,
+                      placeholder: (context, url) => Container(
+                        height: 60.h,
+                        width: 60.w,
+                        color: context.appColors.divider,
+                        child: const Center(
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        ),
                       ),
-                    ),
-                    errorWidget: (context, url, error) => Container(
-                      height: 60.h,
-                      width: 60.w,
-                      color: context.appColors.divider,
-                      child: Icon(
-                        Icons.person,
-                        color: context.appColors.textVariant,
+                      errorWidget: (context, url, error) => Container(
+                        height: 60.h,
+                        width: 60.w,
+                        color: context.appColors.divider,
+                        child: Icon(
+                          Icons.person,
+                          color: context.appColors.textVariant,
+                        ),
                       ),
                     ),
                   ),
