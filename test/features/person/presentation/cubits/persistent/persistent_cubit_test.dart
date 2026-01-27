@@ -51,20 +51,17 @@ void main() {
       test(
         'emits PersistentSuccess when stream emits non-empty list',
         () async {
-          // Arrange
           final people = [PersonEntity.fake()];
           when(
             () => mockWatchUseCase(),
           ).thenAnswer((_) => Stream.value(people));
 
-          // Act
           cubit = PersistentCubit(
             watchUseCase: mockWatchUseCase,
             deleteUseCase: mockDeleteUseCase,
             deleteAllUseCase: mockDeleteAllUseCase,
           );
 
-          // Assert
           await expectLater(
             cubit.stream,
             emits(
@@ -79,34 +76,28 @@ void main() {
       );
 
       test('emits PersistentEmpty when stream emits empty list', () async {
-        // Arrange
         when(() => mockWatchUseCase()).thenAnswer((_) => Stream.value([]));
 
-        // Act
         cubit = PersistentCubit(
           watchUseCase: mockWatchUseCase,
           deleteUseCase: mockDeleteUseCase,
           deleteAllUseCase: mockDeleteAllUseCase,
         );
 
-        // Assert
         await expectLater(cubit.stream, emits(isA<PersistentEmpty>()));
       });
 
       test('emits PersistentError when stream emits error', () async {
-        // Arrange
         when(
           () => mockWatchUseCase(),
         ).thenAnswer((_) => Stream.error('Database Error'));
 
-        // Act
         cubit = PersistentCubit(
           watchUseCase: mockWatchUseCase,
           deleteUseCase: mockDeleteUseCase,
           deleteAllUseCase: mockDeleteAllUseCase,
         );
 
-        // Assert
         await expectLater(
           cubit.stream,
           emits(
@@ -125,7 +116,6 @@ void main() {
       final uuid = person.login.uuid;
 
       test('does nothing when state is not PersistentSuccess', () async {
-        // Arrange (Initial state Empty)
         when(() => mockWatchUseCase()).thenAnswer((_) => Stream.value([]));
         cubit = PersistentCubit(
           watchUseCase: mockWatchUseCase,
@@ -134,15 +124,12 @@ void main() {
         );
         await cubit.stream.first;
 
-        // Act
         await cubit.deletePerson(uuid: uuid);
 
-        // Assert
         verifyNever(() => mockDeleteUseCase(uuid: any(named: 'uuid')));
       });
 
       test('calls deleteUseCase and updating deletingIds on success', () async {
-        // Arrange (Initial state Success)
         final people = [person];
         when(() => mockWatchUseCase()).thenAnswer((_) => Stream.value(people));
         cubit = PersistentCubit(
@@ -156,17 +143,14 @@ void main() {
           () => mockDeleteUseCase(uuid: any(named: 'uuid')),
         ).thenAnswer((_) async => const Success(unit));
 
-        // Assert
         final expectation = expectLater(
           cubit.stream,
           emitsInOrder([
-            // 1. Add uuid to deletingIds
             isA<PersistentSuccess>().having(
               (s) => s.deletingIds,
               'deletingIds',
               contains(uuid),
             ),
-            // 2. Remove uuid from deletingIds and set success message
             isA<PersistentSuccess>()
                 .having(
                   (s) => s.deletingIds,
@@ -181,7 +165,6 @@ void main() {
           ]),
         );
 
-        // Act
         final future = cubit.deletePerson(uuid: uuid);
 
         await expectation;
@@ -190,7 +173,6 @@ void main() {
       });
 
       test('updates deletingIds and sets errorMessage on failure', () async {
-        // Arrange (Initial state Success)
         final people = [person];
         when(() => mockWatchUseCase()).thenAnswer((_) => Stream.value(people));
         cubit = PersistentCubit(
@@ -204,17 +186,14 @@ void main() {
           () => mockDeleteUseCase(uuid: any(named: 'uuid')),
         ).thenAnswer((_) async => Error(CacheFailure('Erro ao deletar')));
 
-        // Assert
         final expectation = expectLater(
           cubit.stream,
           emitsInOrder([
-            // 1. Add uuid
             isA<PersistentSuccess>().having(
               (s) => s.deletingIds,
               'deletingIds',
               contains(uuid),
             ),
-            // 2. Remove uuid and set error message
             isA<PersistentSuccess>()
                 .having(
                   (s) => s.deletingIds,
@@ -229,7 +208,6 @@ void main() {
           ]),
         );
 
-        // Act
         final future = cubit.deletePerson(uuid: uuid);
 
         await expectation;
@@ -239,7 +217,6 @@ void main() {
 
     group('deleteAllPeople', () {
       test('does nothing when state is not PersistentSuccess', () async {
-        // Arrange (Initial state Empty)
         when(() => mockWatchUseCase()).thenAnswer((_) => Stream.value([]));
         cubit = PersistentCubit(
           watchUseCase: mockWatchUseCase,
@@ -248,17 +225,14 @@ void main() {
         );
         await cubit.stream.first;
 
-        // Act
         await cubit.deleteAllPeople();
 
-        // Assert
         verifyNever(() => mockDeleteAllUseCase());
       });
 
       test(
         'calls deleteAllUseCase and emits PersistentEmpty on success',
         () async {
-          // Arrange (Initial state Success)
           final people = [PersonEntity.fake()];
           when(
             () => mockWatchUseCase(),
@@ -274,13 +248,11 @@ void main() {
             () => mockDeleteAllUseCase(),
           ).thenAnswer((_) async => const Success(unit));
 
-          // Assert
           final expectation = expectLater(
             cubit.stream,
             emitsInOrder([isA<PersistentLoading>(), isA<PersistentEmpty>()]),
           );
 
-          // Act
           final future = cubit.deleteAllPeople();
 
           await expectation;
@@ -290,7 +262,6 @@ void main() {
       );
 
       test('emits errorMessage on failure', () async {
-        // Arrange (Initial state Success)
         final people = [PersonEntity.fake()];
         when(() => mockWatchUseCase()).thenAnswer((_) => Stream.value(people));
         cubit = PersistentCubit(
@@ -304,7 +275,6 @@ void main() {
           () => mockDeleteAllUseCase(),
         ).thenAnswer((_) async => Error(CacheFailure('Erro ao limpar')));
 
-        // Assert
         final expectation = expectLater(
           cubit.stream,
           emitsInOrder([
@@ -317,7 +287,6 @@ void main() {
           ]),
         );
 
-        // Act
         final future = cubit.deleteAllPeople();
 
         await expectation;

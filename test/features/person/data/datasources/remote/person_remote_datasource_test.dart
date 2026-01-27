@@ -21,7 +21,6 @@ void main() {
       test(
         'should return PersonResponse when API call is successful',
         () async {
-          // Arrange
           final personModel = PersonModel.fromEntity(PersonEntity.fake());
           final expectedResponse = PersonResponse(results: [personModel]);
 
@@ -29,10 +28,8 @@ void main() {
             () => mockDatasource.fetchRandomPerson(),
           ).thenAnswer((_) async => expectedResponse);
 
-          // Act
           final result = await mockDatasource.fetchRandomPerson();
 
-          // Assert
           expect(result, isA<PersonResponse>());
           expect(result.results.length, 1);
           expect(result.results.first.email, personModel.email);
@@ -41,7 +38,6 @@ void main() {
       );
 
       test('should throw DioException when API returns 404', () async {
-        // Arrange
         when(() => mockDatasource.fetchRandomPerson()).thenThrow(
           DioException(
             requestOptions: RequestOptions(path: '/'),
@@ -53,7 +49,6 @@ void main() {
           ),
         );
 
-        // Act & Assert
         expect(
           () => mockDatasource.fetchRandomPerson(),
           throwsA(isA<DioException>()),
@@ -62,7 +57,6 @@ void main() {
       });
 
       test('should throw DioException when API returns 500', () async {
-        // Arrange
         when(() => mockDatasource.fetchRandomPerson()).thenThrow(
           DioException(
             requestOptions: RequestOptions(path: '/'),
@@ -74,7 +68,6 @@ void main() {
           ),
         );
 
-        // Act & Assert
         expect(
           () => mockDatasource.fetchRandomPerson(),
           throwsA(isA<DioException>()),
@@ -83,7 +76,6 @@ void main() {
       });
 
       test('should throw DioException when network error occurs', () async {
-        // Arrange
         when(() => mockDatasource.fetchRandomPerson()).thenThrow(
           DioException(
             requestOptions: RequestOptions(path: '/'),
@@ -92,7 +84,6 @@ void main() {
           ),
         );
 
-        // Act & Assert
         expect(
           () => mockDatasource.fetchRandomPerson(),
           throwsA(isA<DioException>()),
@@ -101,7 +92,6 @@ void main() {
       });
 
       test('should handle multiple successful requests', () async {
-        // Arrange
         final person1 = PersonModel.fromEntity(PersonEntity.fake());
         final person2 = PersonModel.fromEntity(PersonEntity.fake());
         final response1 = PersonResponse(results: [person1]);
@@ -111,7 +101,6 @@ void main() {
           () => mockDatasource.fetchRandomPerson(),
         ).thenAnswer((_) async => response1);
 
-        // Act
         final result1 = await mockDatasource.fetchRandomPerson();
 
         when(
@@ -120,7 +109,6 @@ void main() {
 
         final result2 = await mockDatasource.fetchRandomPerson();
 
-        // Assert
         expect(result1.results.first.email, person1.email);
         expect(result2.results.first.email, person2.email);
         verify(() => mockDatasource.fetchRandomPerson()).called(2);

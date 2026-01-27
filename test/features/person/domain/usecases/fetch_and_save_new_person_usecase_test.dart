@@ -16,15 +16,12 @@ void main() {
   });
 
   test('should call fetchAndSaveNewPerson on repository', () async {
-    // Arrange
     when(
       () => mockRepository.fetchAndSaveNewPerson(),
     ).thenAnswer((_) async => Success(unit));
 
-    // Act
     final result = await useCase();
 
-    // Assert
     expect(result, const Success(unit));
     verify(() => mockRepository.fetchAndSaveNewPerson()).called(1);
     verifyNoMoreInteractions(mockRepository);

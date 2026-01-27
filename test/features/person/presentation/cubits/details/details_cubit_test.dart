@@ -52,15 +52,12 @@ void main() {
       test(
         'emits [DetailsLoaded(isSaved: true)] when subscription emits true',
         () async {
-          // Arrange
           when(
             () => mockWatchPersonExistsUseCase(uuid: any(named: 'uuid')),
           ).thenAnswer((_) => Stream.value(true));
 
-          // Act
           cubit.watchPersonExists(uuid: 'test-uuid');
 
-          // Assert
           await expectLater(
             cubit.stream,
             emitsInOrder([
@@ -73,15 +70,12 @@ void main() {
       test(
         'emits [DetailsLoaded(isSaved: false)] when subscription emits false',
         () async {
-          // Arrange
           when(
             () => mockWatchPersonExistsUseCase(uuid: any(named: 'uuid')),
           ).thenAnswer((_) => Stream.value(false));
 
-          // Act
           cubit.watchPersonExists(uuid: 'test-uuid');
 
-          // Assert
           await expectLater(
             cubit.stream,
             emitsInOrder([
@@ -92,15 +86,12 @@ void main() {
       );
 
       test('emits [DetailsError] when subscription emits error', () async {
-        // Arrange
         when(
           () => mockWatchPersonExistsUseCase(uuid: any(named: 'uuid')),
         ).thenAnswer((_) => Stream.error('Error'));
 
-        // Act
         cubit.watchPersonExists(uuid: 'test-uuid');
 
-        // Assert
         await expectLater(
           cubit.stream,
           emitsInOrder([
@@ -115,32 +106,26 @@ void main() {
       final uuid = person.login.uuid;
 
       test('does nothing when state is not DetailsLoaded', () async {
-        // Act
         await cubit.togglePerson(person: person);
 
-        // Assert
         expect(cubit.state, isA<DetailsLoading>());
         verifyNever(() => mockSavePersonUseCase(person: any(named: 'person')));
         verifyNever(() => mockDeleteUseCase(uuid: any(named: 'uuid')));
       });
 
       test('calls savePersonUseCase when isSaved is false', () async {
-        // Arrange (Seed state)
-        // Since we can't seed easily without emitting, we mock the stream to set initial state via watch
         when(
           () => mockWatchPersonExistsUseCase(uuid: any(named: 'uuid')),
         ).thenAnswer((_) => Stream.value(false));
         cubit.watchPersonExists(uuid: uuid);
-        await cubit.stream.first; // Wait for initial state
+        await cubit.stream.first;
 
         when(
           () => mockSavePersonUseCase(person: any(named: 'person')),
         ).thenAnswer((_) async => const Success(unit));
 
-        // Act
         final future = cubit.togglePerson(person: person);
 
-        // Assert
         await expectLater(
           cubit.stream,
           emits(
@@ -159,21 +144,18 @@ void main() {
       });
 
       test('calls deleteUseCase when isSaved is true', () async {
-        // Arrange (Seed state)
         when(
           () => mockWatchPersonExistsUseCase(uuid: any(named: 'uuid')),
         ).thenAnswer((_) => Stream.value(true));
         cubit.watchPersonExists(uuid: uuid);
-        await cubit.stream.first; // Wait for initial state
+        await cubit.stream.first;
 
         when(
           () => mockDeleteUseCase(uuid: any(named: 'uuid')),
         ).thenAnswer((_) async => const Success(unit));
 
-        // Act
         final future = cubit.togglePerson(person: person);
 
-        // Assert
         await expectLater(
           cubit.stream,
           emits(
@@ -202,10 +184,8 @@ void main() {
           () => mockSavePersonUseCase(person: any(named: 'person')),
         ).thenAnswer((_) async => Error(CacheFailure('Erro ao salvar')));
 
-        // Act
         final future = cubit.togglePerson(person: person);
 
-        // Assert
         await expectLater(
           cubit.stream,
           emits(

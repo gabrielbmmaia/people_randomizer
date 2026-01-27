@@ -38,14 +38,11 @@ void main() {
   group('PersonLocalDatasource', () {
     group('savePerson', () {
       test('should save person to database', () async {
-        // Arrange
         final personEntity = PersonEntity.fake();
         final person = PersonModel.fromEntity(personEntity);
 
-        // Act
         await datasource.savePerson(person: person);
 
-        // Assert
         final savedPeople = await isar.personModels.where().findAll();
         expect(savedPeople.length, 1);
         expect(savedPeople.first.email, person.email);
@@ -56,7 +53,6 @@ void main() {
       test(
         'should return stream of people in original order when newestFirst is false',
         () async {
-          // Arrange
           final person1 = PersonModel.fromEntity(PersonEntity.fake());
           final person2 = PersonModel.fromEntity(PersonEntity.fake());
 
@@ -64,10 +60,8 @@ void main() {
           await Future.delayed(Duration(milliseconds: 10));
           await datasource.savePerson(person: person2);
 
-          // Act
           final stream = datasource.watchPersistentPeople(newestFirst: false);
 
-          // Assert
           await expectLater(
             stream,
             emits(predicate<List<PersonModel>>((list) => list.length == 2)),
@@ -78,7 +72,6 @@ void main() {
       test(
         'should return stream of people sorted by isarId descending when newestFirst is true',
         () async {
-          // Arrange
           final person1 = PersonModel.fromEntity(PersonEntity.fake());
           final person2 = PersonModel.fromEntity(PersonEntity.fake());
           final person3 = PersonModel.fromEntity(PersonEntity.fake());
@@ -87,10 +80,8 @@ void main() {
           await datasource.savePerson(person: person2);
           await datasource.savePerson(person: person3);
 
-          // Act
           final stream = datasource.watchPersistentPeople(newestFirst: true);
 
-          // Assert
           await expectLater(
             stream,
             emits(
@@ -107,28 +98,22 @@ void main() {
 
     group('watchPersonByUuid', () {
       test('should return stream emitting true when person exists', () async {
-        // Arrange
         final person = PersonModel.fromEntity(PersonEntity.fake());
         await datasource.savePerson(person: person);
         final uuid = person.login.uuid;
 
-        // Act
         final stream = datasource.watchPersonByUuid(uuid: uuid);
 
-        // Assert
         await expectLater(stream, emits(true));
       });
 
       test(
         'should return stream emitting false when person does not exist',
         () async {
-          // Arrange
           final uuid = 'non-existent-uuid';
 
-          // Act
           final stream = datasource.watchPersonByUuid(uuid: uuid);
 
-          // Assert
           await expectLater(stream, emits(false));
         },
       );
@@ -136,15 +121,12 @@ void main() {
 
     group('deletePerson', () {
       test('should delete person when person exists', () async {
-        // Arrange
         final person = PersonModel.fromEntity(PersonEntity.fake());
         await datasource.savePerson(person: person);
         final uuid = person.login.uuid;
 
-        // Act
         await datasource.deletePerson(uuid: uuid);
 
-        // Assert
         final people = await isar.personModels.where().findAll();
         expect(people.length, 0);
       });
@@ -152,10 +134,8 @@ void main() {
       test(
         'should complete without error when person does not exist',
         () async {
-          // Arrange
           final uuid = 'non-existent-uuid';
 
-          // Act & Assert
           expect(() => datasource.deletePerson(uuid: uuid), returnsNormally);
           await datasource.deletePerson(uuid: uuid);
         },
@@ -164,7 +144,6 @@ void main() {
 
     group('deleteAllPeople', () {
       test('should clear all people from database', () async {
-        // Arrange
         final person1 = PersonModel.fromEntity(PersonEntity.fake());
         final person2 = PersonModel.fromEntity(PersonEntity.fake());
         await datasource.savePerson(person: person1);
@@ -173,10 +152,8 @@ void main() {
         final beforeDelete = await isar.personModels.where().findAll();
         expect(beforeDelete.length, 2);
 
-        // Act
         await datasource.deleteAllPeople();
 
-        // Assert
         final afterDelete = await isar.personModels.where().findAll();
         expect(afterDelete.length, 0);
       });

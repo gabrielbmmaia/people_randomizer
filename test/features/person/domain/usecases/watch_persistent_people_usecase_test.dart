@@ -18,7 +18,6 @@ void main() {
   test(
     'should call watchSavedPeople on repository with correct parameters',
     () {
-      // Arrange
       final tPeople = [PersonEntity.fake()];
       when(
         () => mockRepository.watchSavedPeople(
@@ -26,10 +25,8 @@ void main() {
         ),
       ).thenAnswer((_) => Stream.value(tPeople));
 
-      // Act
       final result = useCase(newestFirst: true);
 
-      // Assert
       expect(result, emits(tPeople));
       verify(
         () => mockRepository.watchSavedPeople(newestFirst: true),
@@ -41,7 +38,6 @@ void main() {
   test(
     'should call watchSavedPeople on repository with default parameters',
     () {
-      // Arrange
       final tPeople = [PersonEntity.fake()];
       when(
         () => mockRepository.watchSavedPeople(
@@ -49,10 +45,8 @@ void main() {
         ),
       ).thenAnswer((_) => Stream.value(tPeople));
 
-      // Act
       final result = useCase();
 
-      // Assert
       expect(result, emits(tPeople));
       verify(
         () => mockRepository.watchSavedPeople(newestFirst: false),

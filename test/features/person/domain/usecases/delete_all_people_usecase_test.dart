@@ -16,15 +16,12 @@ void main() {
   });
 
   test('should call deleteAllPeople on repository', () async {
-    // Arrange
     when(
       () => mockRepository.deleteAllPeople(),
     ).thenAnswer((_) async => Success(unit));
 
-    // Act
     final result = await useCase();
 
-    // Assert
     expect(result, const Success(unit));
     verify(() => mockRepository.deleteAllPeople()).called(1);
     verifyNoMoreInteractions(mockRepository);

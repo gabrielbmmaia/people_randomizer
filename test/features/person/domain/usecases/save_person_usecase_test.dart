@@ -23,16 +23,13 @@ void main() {
   test(
     'should call savePerson on repository with correct person entity',
     () async {
-      // Arrange
       final tPerson = PersonEntity.fake();
       when(
         () => mockRepository.savePerson(person: any(named: 'person')),
       ).thenAnswer((_) async => Success(unit));
 
-      // Act
       final result = await useCase(person: tPerson);
 
-      // Assert
       expect(result, const Success(unit));
       verify(() => mockRepository.savePerson(person: tPerson)).called(1);
       verifyNoMoreInteractions(mockRepository);

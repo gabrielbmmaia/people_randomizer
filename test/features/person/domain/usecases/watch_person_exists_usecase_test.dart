@@ -15,16 +15,13 @@ void main() {
   });
 
   test('should call watchPersonExists on repository with correct uuid', () {
-    // Arrange
     const tUuid = 'test-uuid';
     when(
       () => mockRepository.watchPersonExists(uuid: tUuid),
     ).thenAnswer((_) => Stream.value(true));
 
-    // Act
     final result = useCase(uuid: tUuid);
 
-    // Assert
     expect(result, emits(true));
     verify(() => mockRepository.watchPersonExists(uuid: tUuid)).called(1);
     verifyNoMoreInteractions(mockRepository);

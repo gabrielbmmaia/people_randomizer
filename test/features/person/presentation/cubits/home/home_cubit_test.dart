@@ -49,19 +49,16 @@ void main() {
 
     group('stream initialization', () {
       test('emits HomeSuccess when stream emits people', () async {
-        // Arrange
         final people = [PersonEntity.fake()];
         when(
           () => mockWatchUseCase(newestFirst: true),
         ).thenAnswer((_) => Stream.value(people));
 
-        // Act
         cubit = HomeCubit(
           fetchAndSaveNewPersonUseCase: mockFetchUseCase,
           watchPersistentPeopleUseCase: mockWatchUseCase,
         );
 
-        // Assert
         await expectLater(
           cubit.stream,
           emits(isA<HomeSuccess>().having((s) => s.people, 'people', people)),
@@ -69,18 +66,15 @@ void main() {
       });
 
       test('emits HomeError when stream emits error', () async {
-        // Arrange
         when(
           () => mockWatchUseCase(newestFirst: true),
         ).thenAnswer((_) => Stream.error('Database Error'));
 
-        // Act
         cubit = HomeCubit(
           fetchAndSaveNewPersonUseCase: mockFetchUseCase,
           watchPersistentPeopleUseCase: mockWatchUseCase,
         );
 
-        // Assert
         await expectLater(
           cubit.stream,
           emits(
@@ -97,7 +91,6 @@ void main() {
     group('startTicker', () {
       test('calls fetchNewPerson immediately', () {
         fakeAsync((async) {
-          // Arrange
           when(
             () => mockWatchUseCase(newestFirst: true),
           ).thenAnswer((_) => Stream.value([]));
@@ -108,18 +101,15 @@ void main() {
             watchPersistentPeopleUseCase: mockWatchUseCase,
           );
 
-          // Act
           cubit.startTicker(const TestVSync());
           async.flushMicrotasks();
 
-          // Assert
           verify(() => mockFetchUseCase()).called(1);
         });
       });
 
       test('emits HomeError when fetchNewPerson fails', () {
         fakeAsync((async) {
-          // Arrange
           when(
             () => mockWatchUseCase(newestFirst: true),
           ).thenAnswer((_) => Stream.value([]));
@@ -132,18 +122,15 @@ void main() {
             watchPersistentPeopleUseCase: mockWatchUseCase,
           );
 
-          // Act
           cubit.startTicker(const TestVSync());
           async.flushMicrotasks();
 
-          // Assert
           expect(cubit.state, isA<HomeError>());
         });
       });
     });
 
     group('pauseTicker', () {
-      // Basic test to ensure no errors logic logic (state reset)
       test('resets state variables', () {
         when(
           () => mockWatchUseCase(newestFirst: true),
@@ -155,8 +142,6 @@ void main() {
         );
 
         cubit.pauseTicker();
-        // Since reset is internal state (isBusy, times), we can't easily verify without
-        // reflection or exposing state. But we verify it runs without error.
         expect(cubit.state, isA<HomeInitial>());
       });
     });
