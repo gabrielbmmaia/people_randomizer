@@ -12,13 +12,14 @@ Um aplicativo demonstrativo desenvolvido em Flutter como desafio técnico. O pro
 
 ## 🎥 App Overview
 
-[Insira aqui o link ou GIF do vídeo demonstrativo do aplicativo]
+https://github.com/user-attachments/assets/04d51410-1eae-4794-ba18-e8c8555c6b0a
+
 
 ## 📸 Screenshots
 
 | Home Page | Details Page | Persistent Page |
 |:---:|:---:|:---:|
-| ![Home](path/to/home.png) | ![Details](path/to/details.png) | ![Saved](path/to/saved.png) |
+| <img height="600" alt="Screenshot_20260126_215939" src="https://github.com/user-attachments/assets/bdf9d4af-517c-4bd5-9cc3-584ba48d67cf" /> | <img height="600" alt="Screenshot_20260126_215948" src="https://github.com/user-attachments/assets/6c59cbe2-b0d9-4611-b4c9-49cf08bfb508" /> | <img height="600" alt="Screenshot_20260126_215955" src="https://github.com/user-attachments/assets/588eded0-feec-4fc0-ba5d-356f28a8efa5" /> |
 
 ---
 
