@@ -44,7 +44,7 @@ class PersistentSuccess extends PersistentState {
   @override
   List<Object?> get props => [
     people,
-    deletingIds,
+    deletingIds.toList(),
     successMessage,
     errorMessage,
   ];

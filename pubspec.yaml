@@ -40,6 +40,7 @@ dev_dependencies:
   isar_community_generator: ^3.3.0
   retrofit_generator: ^10.2.1
   flutter_launcher_icons: ^0.14.4
+  mocktail: ^1.0.4
 
 flutter_launcher_icons:
   android: "launcher_icon"
