@@ -2,9 +2,11 @@
 
 Um aplicativo demonstrativo desenvolvido em Flutter como desafio técnico. O projeto consome a API [Random User Generator](https://randomuser.me/), exibe informações de usuários e permite persisti-los localmente usando um banco de dados NoSQL.
 
-![Flutter Version](https://img.shields.io/badge/Flutter-3.19.0+-blue.svg)
-![Dart Version](https://img.shields.io/badge/Dart-3.3.0+-blue.svg)
+![Flutter Version](https://img.shields.io/badge/Flutter-3.35.2+-blue.svg)
+![Dart Version](https://img.shields.io/badge/Dart-3.9.0+-blue.svg)
 ![License](https://img.shields.io/badge/License-MIT-green.svg)
+
+> 📥 **Download**: O APK para instalação está disponível na seção de [Releases](https://github.com/gabrielbmmaia/people_randomizer/releases) deste repositório.
 
 ---
 
