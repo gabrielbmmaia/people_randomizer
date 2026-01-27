@@ -10,6 +10,18 @@ Um aplicativo demonstrativo desenvolvido em Flutter como desafio técnico. O pro
 
 ---
 
+## 🎥 App Overview
+
+[Insira aqui o link ou GIF do vídeo demonstrativo do aplicativo]
+
+## 📸 Screenshots
+
+| Home Page | Details Page | Persistent Page |
+|:---:|:---:|:---:|
+| ![Home](path/to/home.png) | ![Details](path/to/details.png) | ![Saved](path/to/saved.png) |
+
+---
+
 ## 📱 Visão Geral
 
 O aplicativo foi projetado com foco em **Clean Architecture** e **MVVM**, garantindo escalabilidade, testabilidade e separação de responsabilidades. Ele atende a todos os requisitos do desafio técnico, incluindo atualização automática via `Ticker` e persistência de dados.
@@ -136,7 +148,7 @@ flutter test
 
 O design utiliza uma paleta de cores moderna e tipografia consistente graças ao `EasyTheme` e `Flutter ScreenUtil`.
 *   **Fontes**: Inter (Google Fonts).
-*   **Responsividade**: Tamanhos definidos relativos à tela (ex: `20.w`, `16.sp`) garantindo Pixel Perfect.
+*   **Responsividade**: Tamanhos definidos relativos à tela garantindo Pixel Perfect.
 *   **Animações**:
     *   **Hero**: Transição fluida da foto do perfil entre a lista e a tela de detalhes.
     *   **Transições de Tela**: Navegação suave nativa ou customizada via `go_router`.
